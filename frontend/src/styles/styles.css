@@ -1,0 +1,169 @@
+@import './variables.css';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente);
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--azul-principal);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.card {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 20px;
+  box-shadow: var(--sombra);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-title {
+  font-size: 24px;
+  color: var(--texto);
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--texto-secundario);
+  margin-top: 4px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: var(--radio);
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--azul-principal);
+  color: var(--blanco);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--azul-oscuro);
+}
+
+.btn-secondary {
+  background-color: var(--gris-claro);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--borde);
+}
+
+.btn-danger {
+  background-color: var(--rojo);
+  color: var(--blanco);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--rojo-oscuro);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--azul-principal);
+}
+
+.form-error {
+  color: var(--rojo);
+  font-size: 12px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.badge-info {
+  background-color: var(--azul-claro);
+  color: var(--azul-oscuro);
+}
+
+.badge-success {
+  background-color: var(--verde-fondo);
+  color: var(--verde);
+}
+
+.badge-danger {
+  background-color: var(--rojo-fondo);
+  color: var(--rojo);
+}
+
+.empty-state,
+.loading-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--texto-secundario);
+}

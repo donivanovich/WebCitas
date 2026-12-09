@@ -1,0 +1,19 @@
+:root {
+  --azul-principal: #0284c7;
+  --azul-oscuro: #0369a1;
+  --azul-claro: #e0f2fe;
+  --blanco: #ffffff;
+  --fondo: #f4f7fa;
+  --gris-claro: #eef2f6;
+  --borde: #d5dde5;
+  --texto: #1e293b;
+  --texto-secundario: #64748b;
+  --verde: #16a34a;
+  --verde-fondo: #dcfce7;
+  --rojo: #dc2626;
+  --rojo-oscuro: #b91c1c;
+  --rojo-fondo: #fee2e2;
+  --fuente: Arial, Helvetica, sans-serif;
+  --radio: 8px;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
