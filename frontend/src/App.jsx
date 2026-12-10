@@ -1,26 +1,16 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import Layout from './components/Layout/Layout';
 import AuthPage from './pages/AuthPage/AuthPage';
+import ProfilePage from './pages/ProfilePage/ProfilePage';
 
-function HomeTemp() {
-  const { user, logout } = useAuth();
-
+function PendingPage({ title }) {
   return (
-    <div style={{ maxWidth: '600px', margin: '40px auto', padding: '0 20px' }}>
-      <div className="card">
-        <h2 className="page-title">Hola, {user?.name || user?.username}</h2>
-        <p className="page-subtitle">Sesión iniciada</p>
-        <button
-          type="button"
-          className="btn btn-danger"
-          style={{ marginTop: '16px' }}
-          onClick={logout}
-        >
-          Cerrar sesión
-        </button>
-      </div>
+    <div className="card">
+      <h1 className="page-title">{title}</h1>
+      <p className="page-subtitle">proximamente</p>
     </div>
   );
 }
@@ -36,10 +26,16 @@ export default function App() {
             path="/"
             element={
               <ProtectedRoute>
-                <HomeTemp />
+                <Layout />
               </ProtectedRoute>
             }
-          />
+          >
+            <Route index element={<PendingPage title="Mis Citas" />} />
+            <Route path="citas/nueva" element={<PendingPage title="Nueva Cita" />} />
+            <Route path="agenda" element={<PendingPage title="Agenda" />} />
+            <Route path="centros" element={<PendingPage title="Centros Médicos" />} />
+            <Route path="perfil" element={<ProfilePage />} />
+          </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>
