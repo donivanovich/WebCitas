@@ -4,6 +4,9 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout/Layout';
 import AuthPage from './pages/AuthPage/AuthPage';
+import DashboardPage from './pages/DashboardPage/DashboardPage';
+import CreateDatePage from './pages/CreateDatePage/CreateDatePage';
+import AgendaPage from './pages/AgendaPage/AgendaPage';
 import ProfilePage from './pages/ProfilePage/ProfilePage';
 
 function PendingPage({ title }) {
@@ -30,9 +33,9 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-            <Route index element={<PendingPage title="Mis Citas" />} />
-            <Route path="citas/nueva" element={<PendingPage title="Nueva Cita" />} />
-            <Route path="agenda" element={<PendingPage title="Agenda" />} />
+            <Route index element={<DashboardPage />} />
+            <Route path="citas/nueva" element={<CreateDatePage />} />
+            <Route path="agenda" element={<AgendaPage />} />
             <Route path="centros" element={<PendingPage title="Centros Médicos" />} />
             <Route path="perfil" element={<ProfilePage />} />
           </Route>

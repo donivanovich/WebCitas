@@ -1,0 +1,43 @@
+.create-date-card {
+  max-width: 760px;
+}
+
+.create-date-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.create-date-summary {
+  background-color: var(--azul-claro);
+  color: var(--azul-oscuro);
+  padding: 12px 14px;
+  border-radius: var(--radio);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.create-date-error {
+  background-color: var(--rojo-fondo);
+  color: var(--rojo);
+  padding: 10px 12px;
+  border-radius: var(--radio);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.create-date-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+  .create-date-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .create-date-actions .btn {
+    width: 100%;
+  }
+}

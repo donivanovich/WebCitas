@@ -1,0 +1,92 @@
+.agenda-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.agenda-mode-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.agenda-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.agenda-date-input {
+  width: auto;
+}
+
+.agenda-center-select {
+  width: auto;
+  min-width: 210px;
+}
+
+.agenda-table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.agenda-summary {
+  padding: 14px 20px;
+  font-size: 13px;
+  color: var(--texto-secundario);
+  border-bottom: 1px solid var(--borde);
+}
+
+.agenda-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.agenda-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.agenda-table th {
+  padding: 12px 20px;
+  background-color: var(--fondo);
+  color: var(--texto-secundario);
+  font-size: 13px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.agenda-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--borde);
+  color: var(--texto);
+}
+
+.agenda-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.agenda-date-cell {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.agenda-me-badge {
+  margin-left: 8px;
+}
+
+@media (max-width: 600px) {
+  .agenda-mode-buttons,
+  .agenda-filters,
+  .agenda-date-input,
+  .agenda-center-select {
+    width: 100%;
+  }
+
+  .agenda-mode-buttons .btn {
+    flex: 1;
+  }
+}
