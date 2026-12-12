@@ -7,16 +7,8 @@ import AuthPage from './pages/AuthPage/AuthPage';
 import DashboardPage from './pages/DashboardPage/DashboardPage';
 import CreateDatePage from './pages/CreateDatePage/CreateDatePage';
 import AgendaPage from './pages/AgendaPage/AgendaPage';
+import CentersPage from './pages/CentersPage/CentersPage';
 import ProfilePage from './pages/ProfilePage/ProfilePage';
-
-function PendingPage({ title }) {
-  return (
-    <div className="card">
-      <h1 className="page-title">{title}</h1>
-      <p className="page-subtitle">proximamente</p>
-    </div>
-  );
-}
 
 export default function App() {
   return (
@@ -36,7 +28,7 @@ export default function App() {
             <Route index element={<DashboardPage />} />
             <Route path="citas/nueva" element={<CreateDatePage />} />
             <Route path="agenda" element={<AgendaPage />} />
-            <Route path="centros" element={<PendingPage title="Centros Médicos" />} />
+            <Route path="centros" element={<CentersPage />} />
             <Route path="perfil" element={<ProfilePage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
