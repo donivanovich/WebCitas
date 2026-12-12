@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CalendarPlus } from 'lucide-react';
 import { toast } from 'sonner';
 import TimeSlotPicker from '../../components/TimeSlotPicker/TimeSlotPicker';
@@ -16,6 +16,8 @@ import './CreateDatePage.css';
 
 export default function CreateDatePage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const preselectedCenter = location.state?.center || '';
 
   const [centers, setCenters] = useState([]);
   const [selectedCenter, setSelectedCenter] = useState('');
@@ -23,6 +25,8 @@ export default function CreateDatePage() {
   const [selectedHour, setSelectedHour] = useState('');
   const [dayAppointments, setDayAppointments] = useState([]);
   const [loadingCenters, setLoadingCenters] = useState(true);
+  const [centersError, setCentersError] = useState('');
+  const [centersRefresh, setCentersRefresh] = useState(0);
   const [loadingSlots, setLoadingSlots] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -36,12 +40,17 @@ export default function CreateDatePage() {
         const data = await getCenters();
         if (!active) return;
         setCenters(data);
+        setCentersError('');
         if (data.length > 0) {
-          setSelectedCenter(data[0].name);
+          const exists = data.some((c) => c.name === preselectedCenter);
+          setSelectedCenter(exists ? preselectedCenter : data[0].name);
         }
       } catch (err) {
         if (!active) return;
-        toast.error(err.message);
+        setCentersError(err.message);
+        if (!err.isAuthError) {
+          toast.error(err.message);
+        }
       } finally {
         if (active) setLoadingCenters(false);
       }
@@ -51,7 +60,7 @@ export default function CreateDatePage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [centersRefresh, preselectedCenter]);
 
   useEffect(() => {
     const apiDay = toApiDay(selectedDate);
@@ -66,7 +75,9 @@ export default function CreateDatePage() {
         setDayAppointments(data);
       } catch (err) {
         if (!active) return;
-        toast.error(err.message);
+        if (!err.isAuthError) {
+          toast.error(err.message);
+        }
         setDayAppointments([]);
       } finally {
         if (active) setLoadingSlots(false);
@@ -78,6 +89,12 @@ export default function CreateDatePage() {
       active = false;
     };
   }, [selectedDate, slotsRefresh]);
+
+  function handleRetryCenters() {
+    setLoadingCenters(true);
+    setCentersError('');
+    setCentersRefresh((prev) => prev + 1);
+  }
 
   function handleCenterChange(value) {
     setSelectedCenter(value);
@@ -112,7 +129,9 @@ export default function CreateDatePage() {
       navigate('/');
     } catch (err) {
       setError(err.message);
-      toast.error(err.message);
+      if (!err.isAuthError) {
+        toast.error(err.message);
+      }
       if (err.status === 409) {
         setSelectedHour('');
         setLoadingSlots(true);
@@ -124,7 +143,34 @@ export default function CreateDatePage() {
   }
 
   if (loadingCenters) {
-    return <div className="loading-state">Cargando centros médicos...</div>;
+    return (
+      <div className="loading-state">
+        <div className="spinner"></div>
+        <span>Cargando centros médicos...</span>
+      </div>
+    );
+  }
+
+  if (centersError) {
+    return (
+      <div className="card empty-state">
+        <p>{centersError}</p>
+        <button type="button" className="btn btn-secondary" onClick={handleRetryCenters}>
+          Reintentar
+        </button>
+      </div>
+    );
+  }
+
+  if (centers.length === 0) {
+    return (
+      <div className="card empty-state">
+        <p>No hay centros médicos disponibles para reservar.</p>
+        <Link to="/centros" className="btn btn-primary create-date-center-link">
+          Ir a Centros
+        </Link>
+      </div>
+    );
   }
 
   return (
@@ -151,7 +197,6 @@ export default function CreateDatePage() {
               onChange={(e) => handleCenterChange(e.target.value)}
               required
             >
-              {centers.length === 0 && <option value="">No hay centros</option>}
               {centers.map((center) => (
                 <option key={center.name} value={center.name}>
                   {center.name}

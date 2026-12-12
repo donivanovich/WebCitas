@@ -1,4 +1,4 @@
-import { Building2, Calendar, Trash2, User } from 'lucide-react';
+import { Building2, Calendar, Trash2 } from 'lucide-react';
 import { formatReadableDate } from '../../utils/dateFormat';
 import './AppointmentCard.css';
 
@@ -6,7 +6,6 @@ export default function AppointmentCard({
   appointment,
   onCancel,
   cancelling = false,
-  showUser = false,
 }) {
   return (
     <article className="appointment-card card">
@@ -24,13 +23,6 @@ export default function AppointmentCard({
             <Calendar size={15} />
             <span>{formatReadableDate(appointment.date)}</span>
           </span>
-
-          {showUser && (
-            <span className="appointment-meta-item">
-              <User size={15} />
-              <span>@{appointment.username}</span>
-            </span>
-          )}
         </div>
 
         {appointment.created_at && (
@@ -47,7 +39,7 @@ export default function AppointmentCard({
             disabled={cancelling}
           >
             <Trash2 size={16} />
-            <span>{cancelling ? 'Cancelando' : 'Cancelar cita'}</span>
+            <span>{cancelling ? 'Cancelando...' : 'Cancelar cita'}</span>
           </button>
         </div>
       )}

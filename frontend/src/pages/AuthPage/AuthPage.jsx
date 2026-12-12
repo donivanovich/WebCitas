@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/useAuth';
 import { toApiDay } from '../../utils/dateFormat';
 import './AuthPage.css';
 
@@ -54,7 +54,7 @@ export default function AuthPage() {
           phone: phone.trim(),
           date: toApiDay(birthDate),
         });
-        toast.success('Cuenta creada');
+        toast.success('Cuenta creada correctamente. Ya puedes iniciar sesión');
         setPassword('');
         setMode('login');
       }

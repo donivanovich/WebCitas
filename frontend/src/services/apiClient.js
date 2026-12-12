@@ -12,17 +12,35 @@ export async function apiRequest(endpoint, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
-    headers,
-  });
+  let response;
+  try {
+    response = await fetch(`${API_URL}${endpoint}`, {
+      ...options,
+      headers,
+    });
+  } catch {
+    throw new Error('No se pudo conectar con el servidor. Comprueba que la API está encendida.');
+  }
 
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    if (response.status === 401 && data.msg && endpoint !== '/login') {
+    const isJwtError =
+      (response.status === 401 || response.status === 422) &&
+      Boolean(data.msg) &&
+      endpoint !== '/login';
+
+    if (isJwtError) {
+      const hadToken = Boolean(localStorage.getItem('token'));
       localStorage.removeItem('token');
-      window.dispatchEvent(new Event('auth:expired'));
+      if (hadToken) {
+        window.dispatchEvent(new Event('auth:expired'));
+      }
+
+      const authError = new Error('Tu sesión ha caducado. Inicia sesión de nuevo.');
+      authError.status = response.status;
+      authError.isAuthError = true;
+      throw authError;
     }
 
     const error = new Error(data.error || data.msg || 'Error en la petición');

@@ -8,7 +8,7 @@ import {
   User,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/useAuth';
 import './Layout.css';
 
 export default function Layout() {

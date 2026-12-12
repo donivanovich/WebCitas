@@ -31,12 +31,6 @@ export function toApiDateTime(isoDate, hour) {
   return `${day} ${cleanHour}:00:00`;
 }
 
-export function toInputDate(apiDay) {
-  if (!apiDay) return '';
-  const parsed = dayjs(apiDay, 'DD/MM/YYYY', true);
-  return parsed.isValid() ? parsed.format('YYYY-MM-DD') : '';
-}
-
 export function extractHour(apiDateTime) {
   const parsed = dayjs(apiDateTime, 'DD/MM/YYYY HH:00:00', true);
   return parsed.isValid() ? parsed.format('HH') : '';

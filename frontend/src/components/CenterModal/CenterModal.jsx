@@ -58,7 +58,9 @@ export default function CenterModal({ isOpen, onClose, onCreated }) {
       onClose();
     } catch (err) {
       setError(err.message);
-      toast.error(err.message);
+      if (!err.isAuthError) {
+        toast.error(err.message);
+      }
     } finally {
       setSubmitting(false);
     }

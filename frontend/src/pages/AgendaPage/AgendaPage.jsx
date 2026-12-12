@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Calendar, List } from 'lucide-react';
 import { toast } from 'sonner';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/useAuth';
 import { getAllDates, getDatesByDay } from '../../services/datesService';
 import {
   formatReadableDate,
@@ -19,6 +19,7 @@ export default function AgendaPage() {
   const [appointments, setAppointments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -35,7 +36,9 @@ export default function AgendaPage() {
       } catch (err) {
         if (!active) return;
         setError(err.message);
-        toast.error(err.message);
+        if (!err.isAuthError) {
+          toast.error(err.message);
+        }
         setAppointments([]);
       } finally {
         if (active) setLoading(false);
@@ -46,7 +49,7 @@ export default function AgendaPage() {
     return () => {
       active = false;
     };
-  }, [mode, selectedDate]);
+  }, [mode, selectedDate, reloadKey]);
 
   function handleModeChange(newMode) {
     if (newMode === mode) return;
@@ -58,6 +61,12 @@ export default function AgendaPage() {
   function handleDateChange(value) {
     setSelectedDate(value);
     setLoading(true);
+  }
+
+  function handleRetry() {
+    setLoading(true);
+    setError('');
+    setReloadKey((prev) => prev + 1);
   }
 
   const centers = [...new Set(appointments.map((item) => item.center))];
@@ -124,11 +133,19 @@ export default function AgendaPage() {
         </div>
       </div>
 
-      {loading && <div className="loading-state">Cargando agenda...</div>}
+      {loading && (
+        <div className="loading-state">
+          <div className="spinner"></div>
+          <span>Cargando agenda...</span>
+        </div>
+      )}
 
       {!loading && error && (
         <div className="card empty-state">
           <p>{error}</p>
+          <button type="button" className="btn btn-secondary" onClick={handleRetry}>
+            Reintentar
+          </button>
         </div>
       )}
 

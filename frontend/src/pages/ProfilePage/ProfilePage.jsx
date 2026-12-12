@@ -8,31 +8,56 @@ export default function ProfilePage() {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    let active = true;
+
     async function loadProfile() {
       try {
         const data = await getProfile();
+        if (!active) return;
         setProfile(data);
+        setError('');
       } catch (err) {
+        if (!active) return;
         setError(err.message);
-        toast.error(err.message);
+        if (!err.isAuthError) {
+          toast.error(err.message);
+        }
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     }
 
     loadProfile();
-  }, []);
+    return () => {
+      active = false;
+    };
+  }, [reloadKey]);
+
+  function handleRetry() {
+    setLoading(true);
+    setError('');
+    setReloadKey((prev) => prev + 1);
+  }
 
   if (loading) {
-    return <div className="loading-state">Cargando perfil</div>;
+    return (
+      <div className="loading-state">
+        <div className="spinner"></div>
+        <span>Cargando perfil...</span>
+      </div>
+    );
   }
 
   if (error || !profile) {
     return (
       <div className="card empty-state">
         <p>{error || 'No se pudo cargar el perfil'}</p>
+        <button type="button" className="btn btn-secondary" onClick={handleRetry}>
+          Reintentar
+        </button>
       </div>
     );
   }
@@ -48,7 +73,7 @@ export default function ProfilePage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Mi Perfil</h1>
-          <p className="page-subtitle">Información personal</p>
+          <p className="page-subtitle">Información personal de tu cuenta</p>
         </div>
       </div>
 
@@ -59,7 +84,7 @@ export default function ProfilePage() {
             <h2>{fullName || profile.username}</h2>
             <p>@{profile.username}</p>
           </div>
-          <span className="badge badge-success">Sesion actual</span>
+          <span className="badge badge-success">Sesión activa</span>
         </div>
 
         <div className="profile-grid">

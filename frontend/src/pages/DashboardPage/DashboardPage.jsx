@@ -32,7 +32,9 @@ export default function DashboardPage() {
       } catch (err) {
         if (!active) return;
         setError(err.message);
-        toast.error(err.message);
+        if (!err.isAuthError) {
+          toast.error(err.message);
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -69,7 +71,9 @@ export default function DashboardPage() {
       );
       toast.success('Cita cancelada correctamente');
     } catch (err) {
-      toast.error(err.message);
+      if (!err.isAuthError) {
+        toast.error(err.message);
+      }
     } finally {
       setCancellingKey('');
     }
@@ -124,7 +128,12 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {loading && <div className="loading-state">Cargando tus citas...</div>}
+      {loading && (
+        <div className="loading-state">
+          <div className="spinner"></div>
+          <span>Cargando tus citas...</span>
+        </div>
+      )}
 
       {!loading && error && (
         <div className="card empty-state">

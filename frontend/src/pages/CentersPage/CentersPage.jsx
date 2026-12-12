@@ -26,7 +26,9 @@ export default function CentersPage() {
       } catch (err) {
         if (!active) return;
         setError(err.message);
-        toast.error(err.message);
+        if (!err.isAuthError) {
+          toast.error(err.message);
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -88,7 +90,12 @@ export default function CentersPage() {
         </span>
       </div>
 
-      {loading && <div className="loading-state">Cargando centros...</div>}
+      {loading && (
+        <div className="loading-state">
+          <div className="spinner"></div>
+          <span>Cargando centros...</span>
+        </div>
+      )}
 
       {!loading && error && (
         <div className="card empty-state">
@@ -136,7 +143,11 @@ export default function CentersPage() {
               </div>
 
               <div className="center-card-footer">
-                <Link to="/citas/nueva" className="btn btn-secondary center-book-btn">
+                <Link
+                  to="/citas/nueva"
+                  state={{ center: center.name }}
+                  className="btn btn-secondary center-book-btn"
+                >
                   <CalendarPlus size={16} />
                   <span>Reservar cita</span>
                 </Link>

@@ -113,13 +113,25 @@
 
   .sidebar {
     width: 100%;
+    padding: 16px;
     border-right: none;
     border-bottom: 1px solid var(--borde);
+  }
+
+  .sidebar-brand {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
   }
 
   .sidebar-nav {
     flex-direction: row;
     flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sidebar-link {
+    padding: 8px 10px;
+    font-size: 13px;
   }
 
   .sidebar-footer {

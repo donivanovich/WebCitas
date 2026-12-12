@@ -89,4 +89,10 @@
   .agenda-mode-buttons .btn {
     flex: 1;
   }
+
+  .agenda-table th,
+  .agenda-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
 }
